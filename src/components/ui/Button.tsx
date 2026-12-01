@@ -54,6 +54,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 export interface LinkButtonProps {
   to: string
+  /** Estado de navegación que recibe la pantalla de destino (p. ej. el correo ya escrito). */
+  state?: unknown
   variant?: Variant
   size?: Size
   icon?: ReactNode
@@ -63,6 +65,7 @@ export interface LinkButtonProps {
 
 export function LinkButton({
   to,
+  state,
   variant = 'secondary',
   size = 'md',
   icon,
@@ -70,7 +73,7 @@ export function LinkButton({
   children,
 }: LinkButtonProps) {
   return (
-    <Link to={to} className={cn(base, variants[variant], sizes[size], className)}>
+    <Link to={to} state={state} className={cn(base, variants[variant], sizes[size], className)}>
       {icon}
       {children}
     </Link>
